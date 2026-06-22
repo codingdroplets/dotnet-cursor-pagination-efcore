@@ -91,11 +91,14 @@ public class ProductRepositoryTests : IDisposable
     [Fact]
     public async Task GetPagedAsync_ExactPageBoundary_ReturnsFullPageAndHasNextPage()
     {
-        // 50 products; pageSize=10; cursor=0 (or null) → exactly 5 pages
-        var result = await _repository.GetPagedAsync(afterCursor: null, pageSize: 50);
+        // 50 products; a page that exactly fills pageSize while more rows remain must
+        // return a full page AND signal a next page. This exercises the +1 sentinel:
+        // the repository fetches pageSize + 1 rows to detect the additional page.
+        var result = await _repository.GetPagedAsync(afterCursor: null, pageSize: 25);
 
-        result.Items.Should().HaveCount(50);
-        result.HasNextPage.Should().BeFalse("all 50 records fit on one page");
+        result.Items.Should().HaveCount(25);
+        result.HasNextPage.Should().BeTrue("25 products remain after a full first page");
+        result.NextCursor.Should().Be(25);
     }
 
     [Fact]

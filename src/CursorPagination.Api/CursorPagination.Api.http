@@ -1,6 +1,19 @@
-@CursorPagination.Api_HostAddress = http://localhost:5294
+@CursorPagination.Api_HostAddress = http://localhost:5289
 
-GET {{CursorPagination.Api_HostAddress}}/weatherforecast/
+### Cursor pagination — first page (no cursor)
+GET {{CursorPagination.Api_HostAddress}}/api/products/cursor?pageSize=10
+Accept: application/json
+
+### Cursor pagination — next page (pass the NextCursor from the previous response)
+GET {{CursorPagination.Api_HostAddress}}/api/products/cursor?afterCursor=10&pageSize=10
+Accept: application/json
+
+### Offset pagination — page 1
+GET {{CursorPagination.Api_HostAddress}}/api/products/offset?page=1&pageSize=10
+Accept: application/json
+
+### Offset pagination — last page
+GET {{CursorPagination.Api_HostAddress}}/api/products/offset?page=5&pageSize=10
 Accept: application/json
 
 ###

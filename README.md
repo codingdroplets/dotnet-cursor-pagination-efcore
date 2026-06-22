@@ -337,7 +337,7 @@ Is the table > ~10,000 rows?
 | Entity Framework Core 10 | ORM + InMemory provider |
 | EF Core SQL Server | Production DB provider (swap-in ready) |
 | Swashbuckle / Swagger UI | API documentation |
-| xUnit 3 | Unit testing framework |
+| xUnit 2 | Unit testing framework |
 | FluentAssertions | Readable test assertions |
 
 ---
